@@ -8,10 +8,11 @@ import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
 
 import appCss from "../styles.css?url";
 
-import type { QueryClient } from "@tanstack/react-query";
+import { QueryClient } from "@tanstack/react-query";
 import { queryOptions } from "@/data/queryOptions";
 
 import { Provider } from "../integrations/tanstack-query/root-provider";
+import { useState } from "react";
 
 interface MyRouterContext {
   queryClient: QueryClient;
@@ -47,6 +48,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   const { queryClient } = Route.useRouteContext();
+  const [queryClient1] = useState(() => new QueryClient());
   return (
     <html lang="en">
       <head>
@@ -54,7 +56,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         <Header />
-        <Provider queryClient={queryClient}>{children}</Provider>
+        <Provider queryClient={queryClient1}>{children}</Provider>
         <TanStackDevtools
           config={{
             position: "bottom-right",
