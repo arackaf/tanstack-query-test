@@ -9,6 +9,7 @@ import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
 import appCss from "../styles.css?url";
 
 import type { QueryClient } from "@tanstack/react-query";
+import { queryOptions } from "@/data/queryOptions";
 
 interface MyRouterContext {
   queryClient: QueryClient;
@@ -37,6 +38,9 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
   }),
 
   shellComponent: RootDocument,
+  loader: async ({ context }) => {
+    context.queryClient.ensureQueryData(queryOptions);
+  },
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {

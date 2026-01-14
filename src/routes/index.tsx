@@ -1,9 +1,13 @@
+import { queryOptions } from "@/data/queryOptions";
+import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { Zap, Server, Route as RouteIcon, Shield, Waves, Sparkles } from "lucide-react";
 
 export const Route = createFileRoute("/")({ component: App });
 
 function App() {
+  useQuery(queryOptions);
+
   const features = [
     {
       icon: <Zap className="w-12 h-12 text-cyan-400" />,
